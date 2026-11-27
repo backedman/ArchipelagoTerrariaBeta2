@@ -153,7 +153,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         self.ter_locations: List[str]
         self.bad_events = set()
         self.ter_rules = dict()
-        self.components: List[str] = []
 
         self.ter_goals: Dict[str, str]
         self.goal_items: Set[str]
@@ -177,7 +176,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             "crafting_achievements": slot_data["crafting_achievements"],
             "grindy_achievements": slot_data["grindy_achievements"],
             "fishing_achievements": slot_data["fishing_achievements"],
-            "zenith_components": slot_data["zenith_components"],
             "fill_extra_checks_with": slot_data["fill_extra_checks_with"],
             "fishing_skips": slot_data["fishing_skips"],
             "shimmer_skips": slot_data["shimmer_skips"],
@@ -407,15 +405,12 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         menu = Region("Menu", self.player, self.multiworld)
 
         for location in self.ter_locations:
-            if location.endswith(" Component"):
+            entry = entries[entry_indices[location]]
+            is_location, is_item = is_location_is_item(entry.flags, self.options)
+            if is_location:
                 location_id = location_name_to_id.get(location)
             else:
-                entry = entries[entry_indices[location]]
-                is_location, is_item = is_location_is_item(entry.flags, self.options)
-                if is_location:
-                    location_id = location_name_to_id.get(location)
-                else:
-                    location_id = None
+                location_id = None
 
             menu.locations.append(
                 TerrariaLocation(
@@ -452,8 +447,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         locked_items = {}
 
         for location in self.ter_locations:
-            if location.endswith(" Component"):
-                continue
             entry = entries[entry_indices[location]]
             is_loc, _ = is_location_is_item(entry.flags, self.options)
             if not is_loc:
@@ -475,10 +468,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
     def set_rules(self) -> None:
         for location_name in self.ter_locations:
             location = self.multiworld.get_location(location_name, self.player)
-            if location_name in self.ter_rules:
-                self.set_rule(location, self.ter_rules[location_name])
-            else:
-                self.set_rule(location, entries[entry_indices[location_name]].rule)
+            self.set_rule(location, entries[entry_indices[location_name]].rule)
         
         # UT won't recognize you're in go mode because it checks if you have the Post-Boss flags.
         # To fix this we check if we can reach the goal locations.
@@ -508,7 +498,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             "crafting_achievements": self.options.crafting_achievements.value,
             "grindy_achievements": self.options.grindy_achievements.value,
             "fishing_achievements": self.options.fishing_achievements.value,
-            "components": list(self.components),
             "fill_extra_checks_with": self.options.fill_extra_checks_with.value,
             "fishing_skips": self.options.fishing_skips.value,
             "shimmer_skips": self.options.shimmer_skips.value,

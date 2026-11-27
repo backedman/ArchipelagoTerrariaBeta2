@@ -47,7 +47,7 @@ Evil Powder;
 Archaeologist;                      Achievement | Rare;
 Zoologist;                          Npc;                                        Underground;
 Cat;                                Pet;                                        Zoologist;
-Feeling Petty;                      Achievement;                                Cat | Dog;
+Feeling Petty;                      Achievement;                                Squire Slime;
 Dog;                                Pet;                                        Zoologist;
 Painter;                            Npc;                                        @npc(8);
 A Rather Blustery Day;              Achievement | Time;
@@ -68,7 +68,7 @@ Water Walking Boots;
 Aquatic Heart;                      Calamity;
 
 // Sky exploration
-Into Orbit;                         Location | Depth;
+Into Orbit;                         Depth | Depth Achievement;
 Mysterious Circuitry;               Calamity;
 Dubious Plating;                    Calamity;
 Charging Station;                   Calamity;
@@ -79,7 +79,7 @@ Clumsy Slime;                       Pet;
 
 // Underground
 Underground;                        ;                                           @depth(1);
-Undercavern;                        ;                                           @depth(2) | (~@depth_safety & @depth(1));  // used for events that could be accessed in underground or caverns based on worldgen
+Undercavern;                        ;                                           @depth(2) | (@depth_unsafe(1) & @depth(1));  // used for events that could be accessed in underground or caverns based on worldgen
 Gold;                               ;                                           @rare | Underground | @calamity;
 Watch Your Step!;                   Achievement;                                Underground;
 Throwing Lines;                     Achievement;                                Underground;
@@ -89,9 +89,9 @@ Ancient Bone Dust;                  Calamity;                                   
 Depth Meter;
 Compass;
 Hey! Listen!;                       Achievement;                                Underground;
-I Am Loot!;                         Achievement;                                Gold;
+I Am Loot!;                         Achievement;                                Underground;
 Magic Mirror;
-Life Crystal;                       Health;                                     Underground | @fishing | @calamity | (Nurse & @fargo);
+Life Crystal;                       Health;                                     Underground | @fishing | (Nurse & @fargo);
 Heart Breaker;                      Achievement;                                Underground;
 Nurse;                              Npc;                                        Merchant & Life Crystal;
 The Frequent Flyer;                 Not Calamity Getfixedboi | Achievement;     Nurse;
@@ -160,8 +160,8 @@ Shimmer;                            ;                                           
 
 // Underworld
 Underworld;                         ;                                           @depth(3);
-It's Getting Hot in Here;           Location | Depth;                           Underworld;
-Rock Bottom;                        Location | Depth;                           Underworld;
+It's Getting Hot in Here;           Depth | Depth Achievement;                  Underworld;
+Rock Bottom;                        Depth | Depth Achievement;                  Underworld;
 Obsidian Rose;                      ;                                           Underworld;
 Havocplate;                         Calamity;                                   Underworld;
 Magma Stone;                        ;                                           Underworld;
@@ -169,8 +169,8 @@ Obsidian Skull Rose;                ;                                           
 
 // Evil
 Altar;                              ;                                           Underground;
-Orb;                                ;                                           Underground;
-Smashing, Poppet!;                  Achievement;                                Underground;
+Orb;                                ;                                           Cavern | (Underground & @depth_unsafe(2));
+Smashing, Poppet!;                  Achievement;                                Orb;
 Arms Dealer;                        Npc;                                        Orb | Boomstick | #Wall of Flesh;  // rough gun logic
 Leading Landlord;                   Achievement | Not Getfixedboi;              (Nurse & Arms Dealer) | (Demolitionist & Tavernkeep & Underground) | (Zoologist & (Witch Doctor | Party Girl)) | (Painter & Dryad) | (Golfer & (Angler | Wizard)) | (Stylist & Dye Trader) | (Goblin Tinkerer & Mechanic) | (Clothier & Truffle) | (Party Girl & Wizard) | (Merchant & Tax Collector) | (Truffle & Guide) | (Pirate & Angler) | (Steampunker & Cyborg); // The logic is way more complex; this doesn't account for three NPC setups
 Completely Awesome;                 Achievement;                                Arms Dealer;
@@ -200,7 +200,7 @@ Sandstorm;                          ;                                           
 Voltaic Jelly;                      Calamity | Minions(1);                      Desert Scourge | Jelly-Charged Battery; // Jelly-Charged Battery doesn't stack. This is the case for all Calamity minion accessory upgrades. This is also why they are exempt from being marked as Shimmerable.
 
 // Giant Clam
-Giant Clam;                         Calamity | Location | Item;                 ((@fargo & Deviantt NPC & Giant Clam) | (Sunken Sea & (@fargo | Desert Scourge))) & @health(1);
+Giant Clam;                         Calamity | Location | Item;                 (@fargo | Desert Scourge) & Sunken Sea & @health(1);
 Sea King;                           Calamity;                                   Desert Scourge & Giant Clam;
 
 // Blood Moon
@@ -223,7 +223,7 @@ And Good Riddance!;                 Achievement | Grindy;                       
 Acid Rain Tier 1;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Acid Rain Tier 1) | (Eye of Cthulhu | Wall of Flesh | Aquatic Scourge)) & @health(1);
 
 // Crabulon
-Cursed Coffin;                      Fargo | Location | Item;                    (Underground | ~@depth_safety) & @health(1);
+Cursed Coffin;                      Fargo | Location | Item;                    (Underground | @depth_unsafe(1)) & @health(1);
 Crabulon;                           Calamity | Location | Item;                 Underground & @health(1);
 
 // Evil Boss
@@ -238,8 +238,13 @@ Meteorite Bar;                      ;                                           
 Meteor Hamaxe;                      Hammer(60);                                 Meteorite Bar;
 Hellforge;                          ;                                           Underworld & @pickaxe(60);
 Hellstone;                          ;                                           (@fargo & Demolitionist & Plantera) | (Underworld & (@pickaxe(65) | Wall of Flesh)) | (Shimmer & (Hellstone Bar | Infernal Suevite));
+<<<<<<< HEAD
 Hellstone Bar;                      ;                                           Hellstone;
 Fiery Greatsword;                   LockedItem;                                 Hellstone Bar;
+=======
+Hellstone Bar;                      ;                                           Hellforge & Hellstone & Obsidian;
+Fiery Greatsword;                   ;                                           Hellstone Bar;
+>>>>>>> upstream/main
 Molten Hamaxe;                      Hammer(70);                                 Hellstone Bar;
 Molten Pickaxe;                     Pickaxe(100);                               Hellstone Bar;
 Miner for Fire;                     Achievement;                                Molten Pickaxe;
@@ -248,7 +253,7 @@ Brimstone Slag;                     Calamity;                                   
 
 // Goblin Army
 Goblin Army;                        Location | Item;                            Orb & @health(1);
-Goblin Tinkerer;                    Npc;                                        Goblin Army;
+Goblin Tinkerer;                    Npc;                                        Goblin Army & Cavern;
 Abominationn NPC;                   Fargo;                                      Goblin Army;
 Tinkerer's Workshop;                ;                                           Goblin Tinkerer;
 Mana Flower;                        ;                                           (Tinkerer's Workshop & Nature's Gift) | (@calamity & (Shimmer & Ethereal Talisman));
@@ -267,8 +272,13 @@ Diving Gear;                        ;                                           
 
 // Queen Bee
 Where's My Honey?;                  Achievement;                                Undercavern;
+<<<<<<< HEAD
 Queen Bee;                          Location | Item;                            Undercavern & @health(1);
 Bee Keeper;                         LockedItem;                                 #Queen Bee;
+=======
+Queen Bee;                          Location | Item;                            ((@fargo & Mutant NPC & Queen Bee & Underground) | Undercavern) & @health(1);
+Bee Keeper;                         ;                                           #Queen Bee;
+>>>>>>> upstream/main
 Bee Wax;                            ;                                           #Queen Bee;
 Bee Armor;                          Armor Minions(2);                           Bee Wax;
 Not the Bees!;                      Achievement;                                #Queen Bee & Bee Armor;
@@ -287,7 +297,7 @@ Aerospec Armor;                     Calamity | Armor Minions(1);                
 Feather Crown;                      Calamity;                                   Aerialite Bar | (Shimmer & Moonstone Crown);
 
 // Skeletron
-Skeletron;                          Location | Item;                            (~@npc_rando | ((@fargo & Mutant NPC & Skeletron) | Clothier)) & @health(1); // If NPCs are shuffled, Skeletron cannot be summoned if Post-Skeletron is received & The Clothier is not
+Skeletron;                          Location | Item;                            @health(1);
 Clothier;                           Npc;                                        Skeletron;
 Dungeon;                            ;                                           Skeletron & Underground;
 Dungeon Heist;                      Achievement;                                Dungeon;
@@ -304,8 +314,13 @@ Mechanic;                           Npc;                                        
 Wire;                               ;                                           Mechanic | (@calamity & (Shimmer & Electrician's Glove));
 Decryption Computer;                Calamity;                                   Mysterious Circuitry & Sunken Sea & Dubious Plating & Wire;
 Actuator;                           ;                                           Mechanic;
+<<<<<<< HEAD
 Muramasa;                           LockedItem;                                           Dungeon & (~@depth_safety | Cavern);
 Cobalt Shield;                      ;                                           (Dungeon & (~@depth_safety | Cavern)) | (@calamity & Cobalt Bar);
+=======
+Muramasa;                           ;                                           Dungeon & (@depth_unsafe(1) | Cavern);
+Cobalt Shield;                      ;                                           (Dungeon & (@depth_unsafe(1) | Cavern)) | (@calamity & Cobalt Bar);
+>>>>>>> upstream/main
 Obsidian Shield;                    ;                                           Tinkerer's Workshop & Cobalt Shield & Obsidian Skull;
 Elder Slime;                        Pet;                                        Skeletron & Dungeon;
 Bandit;                             Calamity;                                   Skeletron;
@@ -314,7 +329,7 @@ Bandit;                             Calamity;                                   
 Deerclops;                          Location | Item;                            ((@fargo & Mutant NPC & Deerclops) | Underground | Life Crystal) & @health(1);
 
 // The Slime God
-The Slime God;                      Calamity | Location | Item;                 ((@fargo & Mutant NPC & The Slime God) | Blighted Gel) & @health(1);
+The Slime God;                      Calamity | Location | Item;                 ((@fargo & Mutant NPC & The Slime God) | (Blighted Gel & Altar)) & @health(1);
 Purified Gel;                       Calamity;                                   #The Slime God | (Shimmer & Jelly-Charged Battery);
 Jelly-Charged Battery;              Calamity;                                   (Wulfrum Battery & Voltaic Jelly & Purified Gel & Stormlion Mandible) | (Shimmer & Star-Tainted Generator);
 Static Refiner;                     Calamity;                                   Purified Gel & Solidifier;
@@ -349,8 +364,8 @@ Spider Armor;                       Armor Minions(3);                           
 Cross Necklace;                     ;                                           Wall of Flesh & Underground;
 Break Altar;                        ;                                           Wall of Flesh & Altar &  @hammer(80);
 Begone, Evil!;                      Achievement;                                Break Altar;
-Cobalt Ore;                         ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar) | (@calamity & Wall of Flesh)) & Underground & @pickaxe(100)) | (Wall of Flesh & @fishing) | (Shimmer & (Mythril Ore | Cobalt Bar));
-Extra Shiny!;                       Achievement;                                Cobalt Ore | Mythril Ore | Adamantite Ore | Chlorophyte Ore;
+Cobalt Ore;                         ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar & Underground) | (@calamity & Wall of Flesh & Cavern)) & @pickaxe(100)) | (Wall of Flesh & @fishing) | (Shimmer & (Mythril Ore | Cobalt Bar));
+Extra Shiny!;                       Achievement;                                (Cobalt Ore & @pickaxe(100)) | (Mythril Ore & @pickaxe(110)) | (Adamantite Ore & @pickaxe(150)) | #Photosynthesis;  // The achievement triggers on mining it
 Cobalt Bar;                         ;                                           Cobalt Ore | (@calamity & Shimmer & Lunic Eye) | (Wall of Flesh & @fishing);
 Cobalt Pickaxe;                     Pickaxe(110);                               Cobalt Bar;
 Blindfold;                          ;                                           Wall of Flesh | (Shimmer & Pocket Mirror);
@@ -389,14 +404,14 @@ Don't Dread on Me;                  Not Calamity | Achievement | Time;          
 Hardmode Giant Clam;                Calamity | Location | Item;                 #Giant Clam & Wall of Flesh;
 Truffle;                            Npc;                                        Wall of Flesh & Underground;
 It Can Talk?!;                      Achievement;                                Truffle;
-The First Shadowflame;              Calamity | Minions(1);                      Goblin Army | Wall of Flesh;
+The First Shadowflame;              Calamity | Minions(1);                      #Goblin Army & Wall of Flesh;
 
 // Pirate Invasion
 Pirate Invasion;                    Location | Item;                            ((@fargo & Abominationn NPC & Pirate Invasion) | Wall of Flesh) & @health(1);
 Pirate;                             Npc;                                        Pirate Invasion;
 
 // Queen Slime
-Queen Slime;                        Location | Item;                            ((@fargo & Mutant NPC & Queen Slime) | Hallow) & @health(1);
+Queen Slime;                        Location | Item;                            ((@fargo & Mutant NPC & Queen Slime) | (Hallow & Cavern)) & @health(1);
 Sparkle Slime Balloon;              ;                                           #Queen Slime;
 Diva Slime;                         Pet;                                        Sparkle Slime Balloon & Aether;
 The Great Slime Mitosis;            Achievement | Time | Rare;                  Nerdy Slime & Cool Slime & Elder Slime & Clumsy Slime & Diva Slime & Surly Slime & Mystic Slime & Squire Slime;
@@ -406,14 +421,14 @@ Life Fruit;                         Health;                                     
 Get a Life;                         Achievement;                                Life Fruit;
 Topped Off;                         Achievement;                                Life Fruit;
 Mythril Ore;                        ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar) | (@calamity & @mech_boss(1))) & @pickaxe(110) & Cavern) | (Wall of Flesh & @fishing) | (Shimmer & (Adamantite Ore | Mythril Bar));
-Mythril Bar;                        ;                                           Mythril Ore | (Wall of Flesh & @fishing) | (@calamity & Shimmer & Electrician's Glove);
+Mythril Bar;                        ;                                           Mythril Ore | (Wall of Flesh & @fishing & @mech_boss(1)) | (@calamity & Shimmer & Electrician's Glove);
 Hardmode Anvil;                     ;                                           Mythril Bar;
 Mythril Pickaxe;                    Pickaxe(150);                               Hardmode Anvil & Mythril Bar;
 Frost Core;                         ;                                           Wall of Flesh;
 Electrician's Glove;                Calamity;                                   (Hardmode Anvil & Wire & Mythril Bar) | (Shimmer & Nanotech);
 Adamantite Ore;                     ;                                           (@fargo & Demolitionist & Moon Lord) | (((~@calamity & Break Altar) | (@calamity & @mech_boss(2))) & @pickaxe(150) & Cavern) | (Wall of Flesh & @fishing) | (Shimmer & ((~@calamity & Chlorophyte Ore) | Adamantite Bar | (@calamity & Hallowed Ore)));
 Hardmode Forge;                     ;                                           Hardmode Anvil & Adamantite Ore & Hellforge;
-Adamantite Bar;                     ;                                           (Hardmode Forge & Adamantite Ore) | (Wall of Flesh & @fishing);
+Adamantite Bar;                     ;                                           (Hardmode Forge & Adamantite Ore) | (Wall of Flesh & @fishing & @mech_boss(2));
 Adamantite Pickaxe;                 Pickaxe(180);                               Hardmode Anvil & Adamantite Bar;
 Forbidden Armor;                    Armor Minions(2);                           Hardmode Anvil & Adamantite Bar & Forbidden Fragment;
 Infernal Suevite;                   Calamity;                                   (Underworld & @pickaxe(150)) | Brimstone Elemental;
@@ -474,7 +489,7 @@ Mechanical Glove;                   ;                                           
 Celestial Emblem;                   ;                                           (Celestial Magnet & Tinkerer's Workshop & Avenger Emblem) | (Shimmer & Sigil of Calamitas);
 Light Disc;                         ;                                           (Hallowed Bar & Soul of Light & Soul of Might) | (@getfixedboi & @calamity & #Evil Boss);
 Chlorophyte Ore;                    ;                                           (@fargo & Demolitionist & Moon Lord) | (Wall of Flesh & @pickaxe(200) & Underground) | (Shimmer & ((~@calamity & Luminite) | Chlorophyte Bar | (@calamity & Perennial Ore)));
-Photosynthesis;                     Achievement;                                Chlorophyte Ore;
+Photosynthesis;                     Achievement;                                Chlorophyte Ore & @pickaxe(200);  // see Extra Shiny
 Chlorophyte Bar;                    ;                                           (Hardmode Forge & Chlorophyte Ore) | (Shimmer & (Spectre Bar | Shroomite Bar));
 Chlorophyte Armor;                  ;                                           Hardmode Anvil & Chlorophyte Bar;
 True Excalibur;                     LockedItem;                                 Hardmode Anvil & Excalibur & Chlorophyte Bar;
@@ -524,6 +539,29 @@ Perennial Ore;                      Calamity;                                   
 Perennial Bar;                      Calamity;                                   (Hardmode Forge & Perennial Ore) | Fleshy Geode | Necromantic Geode | (Shimmer & Life Alloy);
 Beastial Pickaxe;                   Calamity | Pickaxe(200);                    Hardmode Anvil & Perennial Bar;
 
+// Pumpkin Moon
+Pumpkin Moon;                       ;                                           ((@fargo & Abominationn NPC & Pumpking) | (Hardmode Anvil & Pumpkin & Ectoplasm & (@calamity | Hallowed Bar))) & @health(3);
+Spooky Armor;                       Armor Minions(4);                           (@fargo & Lumberjack & Pumpking) | Pumpkin Moon;
+Mourning Wood;                      Location | Item;                            ((@fargo & Abominationn NPC & Mourning Wood) | Pumpkin Moon) & @health(3);
+Necromantic Scroll;                 Minions(1);                                 #Mourning Wood;
+Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
+Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
+Pumpking;                           Location | Item;                            ((@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon) & @health(3);
+The Horseman's Blade;               ;                                           #Pumpking;
+Baleful Harvest;                    Achievement;                                Pumpkin Moon;
+
+// Frost Moon
+Frost Moon;                         ;                                           ((@fargo & Abominationn NPC & Ice Queen) | (Hardmode Anvil & Ectoplasm & (@calamity | Soul of Fright))) & @health(3);
+Everscream;                         Location | Item;                            ((@fargo & Abominationn NPC & Everscream) | Frost Moon) & @health(3);
+Santa-NK1;                          Location | Item;                            ((@fargo & Abominationn NPC & Santa-NK1) | Frost Moon) & @health(3);
+Ice Queen;                          Location | Item;                            ((@fargo & Abominationn NPC & Ice Queen) | Frost Moon) & @health(3);
+Ice Scream;                         Achievement;                                Frost Moon;
+Christmas;                          ;                                           Frost Moon;
+
+// Frost Legion
+Frost Legion;                       Location | Item;                            ((Wall of Flesh & ((@fargo & Abominationn NPC) | Christmas)) | (@calamity & Soul of Light & Soul of Night)) & @health(2);
+Santa Claus;                        Npc;                                        Frost Legion & Christmas;
+
 // Solar Eclipse
 Temple Raider;                      Achievement;                                #Plantera & Cavern;
 Lihzahrd Temple;                    ;                                           Cavern & (#Plantera | (Plantera & Actuator) | @pickaxe(210));
@@ -539,7 +577,7 @@ Solar Veil;                         Calamity;                                   
 Vampiric Talisman;                  Calamity;                                   Hardmode Anvil & Raider's Talisman & Eye of Cthulhu & Solar Veil;
 
 // Great Sand Shark
-Great Sand Shark;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Cragmaw Mire) | (#Plantera | (Hardmode Anvil & Forbidden Fragment & Core of Calamity))) & @health(3);
+Great Sand Shark;                   Calamity | Location | Item;                 ((@fargo & Abominationn NPC & Great Sand Shark) | (#Plantera | (Hardmode Anvil & Forbidden Fragment & Core of Calamity))) & @health(3);
 Grand Scale;                        Calamity;                                   #Great Sand Shark | (Shimmer & Sand Shark Tooth Necklace);
 Sand Shark Tooth Necklace;          Calamity;                                   (Tinkerer's Workshop & Shark Tooth Necklace & Avenger Emblem & Grand Scale) | (@getfixedboi & #Desert Scourge);
 
@@ -587,6 +625,7 @@ Plaguebringer Armor;                Calamity | Armor Minions(3);                
 // Duke Fishron
 Duke Fishron;                       Location | Item;                            ((@fargo & Mutant NPC & Duke Fishron) | ((Bug Net | Sea King) & Wall of Flesh) | (@getfixedboi & @calamity & #Astrum Deus)) & @health(4);
 
+<<<<<<< HEAD
 // Pumpkin Moon
 Pumpkin Moon;                       ;                                           ((@fargo & Abominationn NPC & Pumpking) | (Hardmode Anvil & Pumpkin & Ectoplasm & (@calamity | Hallowed Bar))) & @health(3);
 Spooky Armor;                       Armor Minions(4);                           (@fargo & Lumberjack & Pumpking) | Pumpkin Moon;
@@ -610,6 +649,8 @@ Christmas;                          ;                                           
 Frost Legion;                       Location | Item;                            ((Wall of Flesh & ((@fargo & Abominationn NPC) | Christmas)) | (@calamity & Soul of Light & Soul of Night)) & @health(2);
 Santa Claus;                        Npc;                                        Frost Legion & Christmas;
 
+=======
+>>>>>>> upstream/main
 // Ravager
 Ravager;                            Calamity | Location | Item;                 ((@fargo & Mutant NPC & Ravager) | (Lihzahrd Temple & Lihzahrd Brick)) & @health(4);
 Fleshy Geode;                       Calamity;                                   #Ravager;
@@ -619,7 +660,8 @@ Empress of Light;                   Location | Item | Goal;                     
 # empress_of_light
 
 // Lunatic Cultist
-Lunatic Cultist;                    Location | Item | Goal;                     ((@fargo & Mutant NPC & Lunatic Cultist) | ((@calamity | (Dungeon & Golem)) & Wall of Flesh) | (@calamity & Calamitas Clone)) & @health(4);
+Eidolist;                           Calamity;                                   Abyss Layer 2 & (Wall of Flesh | Calamitas Clone);
+Lunatic Cultist;                    Location | Item | Goal;                     ((@fargo & Mutant NPC & Lunatic Cultist) | (Dungeon & Golem & Wall of Flesh) | Eidolist) & @health(4);
 Astrum Deus;                        Calamity | Location | Item | Goal;          ((@fargo & Mutant NPC & Astrum Deus) | Titan Heart) & @health(4);
 # lunatic_cultist
 # astrum_deus
@@ -659,7 +701,7 @@ Meowmere;                           LockedItem;                                 
 Star Wrath;                         LockedItem;                                 #Moon Lord;
 Exodium Cluster;                    Calamity;                                   (Moon Lord & (Wall of Flesh | @pickaxe(225))) | (Shimmer & Uelibloom Ore);
 Normality Relocator;                Calamity;                                   Hardmode Anvil & Rod of Discord & Exodium Cluster & Fragment;
-Unholy Essence;                     Calamity;                                   Moon Lord | #Providence, the Profaned Goddess | (@getfixedboi & Plantera);
+Unholy Essence;                     Calamity;                                   (Moon Lord & (Underworld | Hallow)) | #Providence, the Profaned Goddess | (@getfixedboi & Plantera);
 Necroplasm;                         Calamity;                                   (Moon Lord & (Dungeon | Wall of Flesh)) | #Polterghast | (Shimmer & #The Devourer of Gods);
 Fragments of Another World;         Calamity | Minions(1);                      Hardmode Anvil & Exodium Cluster & Navyplate & Necroplasm;
 Arctic Diving Gear;                 ;                                           Tinkerer's Workshop;
