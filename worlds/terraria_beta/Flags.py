@@ -34,10 +34,7 @@ rule_flags = [
     "Quarter Fruit",
     "Depth",
     "Depth Achievement",
-<<<<<<< HEAD
     "LockedItem",
-=======
->>>>>>> upstream/main
 ]
 
 store_location_name = {
@@ -57,10 +54,7 @@ list_flags = {
     "Final Boss",
     "Health",
     "Quarter Fruit",
-<<<<<<< HEAD
     "LockedItem"
-=======
->>>>>>> upstream/main
 }
 
 tuple_list_flags = {

@@ -153,6 +153,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         self.ter_locations: List[str]
         self.bad_events = set()
         self.ter_rules = dict()
+        self.components: List[str] = []
 
         self.ter_goals: Dict[str, str]
         self.goal_items: Set[str]
@@ -176,33 +177,34 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             "crafting_achievements": slot_data["crafting_achievements"],
             "grindy_achievements": slot_data["grindy_achievements"],
             "fishing_achievements": slot_data["fishing_achievements"],
+            "zenith_components": slot_data["zenith_components"],
             "fill_extra_checks_with": slot_data["fill_extra_checks_with"],
             "fishing_skips": slot_data["fishing_skips"],
             "shimmer_skips": slot_data["shimmer_skips"],
             "health_logic": slot_data["health_logic"],
             "health_logic_handicap": slot_data["health_logic_handicap"],
         }
-    
+
     def generate_early(self) -> None:
         self.is_ut = getattr(self.multiworld, "generation_is_fake", False)
-        
+
         # UT passes the connected slot's options through re_gen_passthrough when
         # generating the world without a YAML. Restore those options before generation.
         passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
-        
+
         if self.game in passthrough:
             slot_data = passthrough[self.game]
 
             for option_name, value in slot_data.items():
                 if option_name not in self.options_dataclass.type_hints:
                     continue
-                
+
                 option_type = self.options_dataclass.type_hints[option_name]
                 setattr(self.options, option_name, option_type.from_any(value))
-        
+
         if not isinstance(self.multiworld.spoiler, TerrariaSpoiler):
             self.multiworld.spoiler = TerrariaSpoiler(self.multiworld)
-        
+
         self.glitches_item_name = OUT_OF_LOGIC
 
         goal, goal_locations = goals[self.options.goal.value]
@@ -318,18 +320,47 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                 break
             self.bad_events.update(new_baddies)
 
+        if self.options.zenith_components and "Zenith" in entry_indices:
+            forced_locations: Set[str] = set()
+            pending = list(entries[entry_indices["Zenith"]].rule.resolve(self).item_dependencies().keys())
+            visited: Set[str] = set()
+
+            while pending:
+                dep = pending.pop(0)
+                if dep in visited:
+                    continue
+                visited.add(dep)
+                forced_locations.add(dep)
+                if dep in entry_indices:
+                    for sub_dep in entries[entry_indices[dep]].rule.resolve(self).item_dependencies().keys():
+                        if sub_dep not in visited:
+                            pending.append(sub_dep)
+
+            for name in forced_locations:
+                idx = entry_indices.get(name)
+                if idx is None or (goal != 0 and idx > goal):
+                    continue
+                src_entry = entries[idx]
+                if "LockedItem" in src_entry.flags and name not in self.bad_events:
+                    component_name = f"{name} Component"
+                    if component_name in location_name_to_id and component_name not in locations:
+                        locations.append(component_name)
+                        location_count += 1
+                        self.ter_rules[component_name] = self.ter_rules.get(name, src_entry.rule.resolve(self))
+                        self.components.append(name)
+                        self.progression.add(loc_to_item.get(name, name))
 
         bad_locs = set()
         for loc in locations:
             if loc not in events:
-                self.ter_rules[loc] = entries[entry_indices[loc]].rule.resolve(self)
-                if self.ter_rules[loc].always_false:
+                if loc in entry_indices:
+                    self.ter_rules[loc] = entries[entry_indices[loc]].rule.resolve(self)
+                if loc in self.ter_rules and self.ter_rules[loc].always_false:
                     bad_locs.add(loc)
 
         if bad_locs:
             logging.warning(f"SLOT {slot_name}: The following locations are inaccessible due to your config and will be removed:\n"
                             f" - {'\n - '.join(bad_locs)}")
-
 
         def mark_progression(rule: Rule.Resolved):
             item_deps = list(rule.item_dependencies().keys())
@@ -394,6 +425,27 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             items.append("Reward: Coins")
             item_count += 1
 
+        print("\n=== GENERATION COUNTS ===")
+        print(f"location_count: {location_count}")
+        print(f"len(locations): {len(locations)}")
+        print(f"item_count: {item_count}")
+        print(f"len(items): {len(items)}")
+        print(f"events: {len(events)}")
+        print(f"components: {len(self.components)}")
+        print(f"component locations: {sum(name.endswith(' Component') for name in locations)}")
+        print(f"bad events: {len(self.bad_events)}")
+        print(f"bad events: {self.bad_events}")
+        print(f"bad locations: {len(bad_locs)}")
+        print(f"bad locations: {bad_locs}")
+
+        print("\n=== ITEM ENTRIES ===")
+        print(f"Item entries: {sum(is_location_is_item(entries[entry_indices[name]].flags, self.options)[1] for name in items if name in entry_indices)}")
+
+        print("\n=== COMPONENTS ===")
+        for name in self.components:
+            print(f"{name} -> {name} Component")
+        print("========================\n")
+
         self.ter_items = items
         self.ter_locations = locations
 
@@ -405,12 +457,15 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         menu = Region("Menu", self.player, self.multiworld)
 
         for location in self.ter_locations:
-            entry = entries[entry_indices[location]]
-            is_location, is_item = is_location_is_item(entry.flags, self.options)
-            if is_location:
+            if location.endswith(" Component"):
                 location_id = location_name_to_id.get(location)
             else:
-                location_id = None
+                entry = entries[entry_indices[location]]
+                is_location, is_item = is_location_is_item(entry.flags, self.options)
+                if is_location:
+                    location_id = location_name_to_id.get(location)
+                else:
+                    location_id = None
 
             menu.locations.append(
                 TerrariaLocation(
@@ -447,6 +502,9 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         locked_items = {}
 
         for location in self.ter_locations:
+            if location.endswith(" Component"):
+                continue
+
             entry = entries[entry_indices[location]]
             is_loc, _ = is_location_is_item(entry.flags, self.options)
             if not is_loc:
@@ -464,12 +522,34 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         for location, item in locked_items.items():
             self.multiworld.get_location(location, self.player).place_locked_item(item)
 
+        all_locations = [
+            loc for loc in self.multiworld.get_locations()
+            if loc.player == self.player
+        ]
+
+        filled_locations = [
+            loc for loc in all_locations
+            if loc.item is not None
+        ]
+
+        unfilled_locations = [
+            loc for loc in all_locations
+            if loc.item is None
+        ]
+
+        print(f"Total locations: {len(all_locations)}")
+        print(f"Prefilled locations: {len(filled_locations)}")
+        print(f"Unfilled locations: {len(unfilled_locations)}")
+        print(f"Item pool: {len(self.multiworld.itempool)}")
 
     def set_rules(self) -> None:
         for location_name in self.ter_locations:
             location = self.multiworld.get_location(location_name, self.player)
-            self.set_rule(location, entries[entry_indices[location_name]].rule)
-        
+            if location_name.endswith(" Component") and location_name in self.ter_rules:
+                self.set_rule(location, self.ter_rules[location_name])
+            else:
+                self.set_rule(location, entries[entry_indices[location_name]].rule)
+
         # UT won't recognize you're in go mode because it checks if you have the Post-Boss flags.
         # To fix this we check if we can reach the goal locations.
         if self.is_ut:
@@ -498,6 +578,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             "crafting_achievements": self.options.crafting_achievements.value,
             "grindy_achievements": self.options.grindy_achievements.value,
             "fishing_achievements": self.options.fishing_achievements.value,
+            "components": list(self.components),
             "fill_extra_checks_with": self.options.fill_extra_checks_with.value,
             "fishing_skips": self.options.fishing_skips.value,
             "shimmer_skips": self.options.shimmer_skips.value,

@@ -238,13 +238,8 @@ Meteorite Bar;                      ;                                           
 Meteor Hamaxe;                      Hammer(60);                                 Meteorite Bar;
 Hellforge;                          ;                                           Underworld & @pickaxe(60);
 Hellstone;                          ;                                           (@fargo & Demolitionist & Plantera) | (Underworld & (@pickaxe(65) | Wall of Flesh)) | (Shimmer & (Hellstone Bar | Infernal Suevite));
-<<<<<<< HEAD
-Hellstone Bar;                      ;                                           Hellstone;
-Fiery Greatsword;                   LockedItem;                                 Hellstone Bar;
-=======
 Hellstone Bar;                      ;                                           Hellforge & Hellstone & Obsidian;
-Fiery Greatsword;                   ;                                           Hellstone Bar;
->>>>>>> upstream/main
+Fiery Greatsword;                   LockedItem;                                 Hellstone Bar;
 Molten Hamaxe;                      Hammer(70);                                 Hellstone Bar;
 Molten Pickaxe;                     Pickaxe(100);                               Hellstone Bar;
 Miner for Fire;                     Achievement;                                Molten Pickaxe;
@@ -272,13 +267,8 @@ Diving Gear;                        ;                                           
 
 // Queen Bee
 Where's My Honey?;                  Achievement;                                Undercavern;
-<<<<<<< HEAD
-Queen Bee;                          Location | Item;                            Undercavern & @health(1);
-Bee Keeper;                         LockedItem;                                 #Queen Bee;
-=======
 Queen Bee;                          Location | Item;                            ((@fargo & Mutant NPC & Queen Bee & Underground) | Undercavern) & @health(1);
-Bee Keeper;                         ;                                           #Queen Bee;
->>>>>>> upstream/main
+Bee Keeper;                         LockedItem;                                           #Queen Bee;
 Bee Wax;                            ;                                           #Queen Bee;
 Bee Armor;                          Armor Minions(2);                           Bee Wax;
 Not the Bees!;                      Achievement;                                #Queen Bee & Bee Armor;
@@ -314,13 +304,8 @@ Mechanic;                           Npc;                                        
 Wire;                               ;                                           Mechanic | (@calamity & (Shimmer & Electrician's Glove));
 Decryption Computer;                Calamity;                                   Mysterious Circuitry & Sunken Sea & Dubious Plating & Wire;
 Actuator;                           ;                                           Mechanic;
-<<<<<<< HEAD
-Muramasa;                           LockedItem;                                           Dungeon & (~@depth_safety | Cavern);
-Cobalt Shield;                      ;                                           (Dungeon & (~@depth_safety | Cavern)) | (@calamity & Cobalt Bar);
-=======
-Muramasa;                           ;                                           Dungeon & (@depth_unsafe(1) | Cavern);
+Muramasa;                           LockedItem;                                           Dungeon & (@depth_unsafe(1) | Cavern);
 Cobalt Shield;                      ;                                           (Dungeon & (@depth_unsafe(1) | Cavern)) | (@calamity & Cobalt Bar);
->>>>>>> upstream/main
 Obsidian Shield;                    ;                                           Tinkerer's Workshop & Cobalt Shield & Obsidian Skull;
 Elder Slime;                        Pet;                                        Skeletron & Dungeon;
 Bandit;                             Calamity;                                   Skeletron;
@@ -547,7 +532,7 @@ Necromantic Scroll;                 Minions(1);                                 
 Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
 Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
 Pumpking;                           Location | Item;                            ((@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon) & @health(3);
-The Horseman's Blade;               ;                                           #Pumpking;
+The Horseman's Blade;               LockedItem;                                           #Pumpking;
 Baleful Harvest;                    Achievement;                                Pumpkin Moon;
 
 // Frost Moon
@@ -625,32 +610,6 @@ Plaguebringer Armor;                Calamity | Armor Minions(3);                
 // Duke Fishron
 Duke Fishron;                       Location | Item;                            ((@fargo & Mutant NPC & Duke Fishron) | ((Bug Net | Sea King) & Wall of Flesh) | (@getfixedboi & @calamity & #Astrum Deus)) & @health(4);
 
-<<<<<<< HEAD
-// Pumpkin Moon
-Pumpkin Moon;                       ;                                           ((@fargo & Abominationn NPC & Pumpking) | (Hardmode Anvil & Pumpkin & Ectoplasm & (@calamity | Hallowed Bar))) & @health(3);
-Spooky Armor;                       Armor Minions(4);                           (@fargo & Lumberjack & Pumpking) | Pumpkin Moon;
-Mourning Wood;                      Location | Item;                            (@fargo & Abominationn NPC & Mourning Wood) | Pumpkin Moon;
-Necromantic Scroll;                 Minions(1);                                 #Mourning Wood;
-Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
-Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
-Pumpking;                           Location | Item;                            (@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon;
-The Horseman's Blade;               LockedItem;                                 #Pumpking;
-Baleful Harvest;                    Achievement;                                Pumpkin Moon;
-
-// Frost Moon
-Frost Moon;                         ;                                           ((@fargo & Abominationn NPC & Ice Queen) | (Hardmode Anvil & Ectoplasm & (@calamity | Soul of Fright))) & @health(3);
-Everscream;                         Location | Item;                            (@fargo & Abominationn NPC & Everscream) | Frost Moon;
-Santa-NK1;                          Location | Item;                            (@fargo & Abominationn NPC & Santa-NK1) | Frost Moon;
-Ice Queen;                          Location | Item;                            (@fargo & Abominationn NPC & Ice Queen) | Frost Moon;
-Ice Scream;                         Achievement;                                Frost Moon;
-Christmas;                          ;                                           Frost Moon;
-
-// Frost Legion
-Frost Legion;                       Location | Item;                            ((Wall of Flesh & ((@fargo & Abominationn NPC) | Christmas)) | (@calamity & Soul of Light & Soul of Night)) & @health(2);
-Santa Claus;                        Npc;                                        Frost Legion & Christmas;
-
-=======
->>>>>>> upstream/main
 // Ravager
 Ravager;                            Calamity | Location | Item;                 ((@fargo & Mutant NPC & Ravager) | (Lihzahrd Temple & Lihzahrd Brick)) & @health(4);
 Fleshy Geode;                       Calamity;                                   #Ravager;
