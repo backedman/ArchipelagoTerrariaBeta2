@@ -425,27 +425,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             items.append("Reward: Coins")
             item_count += 1
 
-        print("\n=== GENERATION COUNTS ===")
-        print(f"location_count: {location_count}")
-        print(f"len(locations): {len(locations)}")
-        print(f"item_count: {item_count}")
-        print(f"len(items): {len(items)}")
-        print(f"events: {len(events)}")
-        print(f"components: {len(self.components)}")
-        print(f"component locations: {sum(name.endswith(' Component') for name in locations)}")
-        print(f"bad events: {len(self.bad_events)}")
-        print(f"bad events: {self.bad_events}")
-        print(f"bad locations: {len(bad_locs)}")
-        print(f"bad locations: {bad_locs}")
-
-        print("\n=== ITEM ENTRIES ===")
-        print(f"Item entries: {sum(is_location_is_item(entries[entry_indices[name]].flags, self.options)[1] for name in items if name in entry_indices)}")
-
-        print("\n=== COMPONENTS ===")
-        for name in self.components:
-            print(f"{name} -> {name} Component")
-        print("========================\n")
-
         self.ter_items = items
         self.ter_locations = locations
 
@@ -521,26 +500,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             locked_items[location] = self.create_item(item)
         for location, item in locked_items.items():
             self.multiworld.get_location(location, self.player).place_locked_item(item)
-
-        all_locations = [
-            loc for loc in self.multiworld.get_locations()
-            if loc.player == self.player
-        ]
-
-        filled_locations = [
-            loc for loc in all_locations
-            if loc.item is not None
-        ]
-
-        unfilled_locations = [
-            loc for loc in all_locations
-            if loc.item is None
-        ]
-
-        print(f"Total locations: {len(all_locations)}")
-        print(f"Prefilled locations: {len(filled_locations)}")
-        print(f"Unfilled locations: {len(unfilled_locations)}")
-        print(f"Item pool: {len(self.multiworld.itempool)}")
 
     def set_rules(self) -> None:
         for location_name in self.ter_locations:
