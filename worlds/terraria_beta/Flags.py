@@ -106,8 +106,6 @@ def invalid_flag(flags: List[str], options: TerrariaOptions):
                 valid_flag = options.fishing_achievements.value
             case "Depth" | "Depth Achievement":
                 valid_flag = options.randomize_depth.value
-            case "Component":
-                valid_flag = True
         if not valid_flag:
             return True
     return False

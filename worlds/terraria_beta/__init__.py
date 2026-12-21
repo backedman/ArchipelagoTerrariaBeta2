@@ -321,7 +321,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             self.bad_events.update(new_baddies)
 
         
-        # Process components as checks (all dependencies of listed parent)
+        # Process components as locations
         if self.options.components:
             forced_locations: Set[str] = set()
             visited: Set[str] = set()
@@ -344,12 +344,19 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                             pending.append(sub_dep)
 
             for name in forced_locations:
-                idx = entry_indices.get(name)
-                if idx is None or (goal != 0 and idx > goal):
+                if name in goal_locations:
                     continue
+
+                idx = entry_indices.get(name)
+                if idx is None or (goal != 0 and idx >= goal):
+                    continue
+
                 src_entry = entries[idx]
-                # only add locations that are explicitly defined as allowed via the Component flag.
-                if "Component" in src_entry.flags and name not in self.bad_events: 
+                if invalid_flag(src_entry.flags, self.options): # if a disallowed flag exists, skip
+                    continue
+
+                # Only add locations that are explicitly defined as allowed via the Component flag.
+                if "Component" in src_entry.flags and name not in self.bad_events:
                     component_name = f"{name} [Component]"
                     if component_name in location_name_to_id and component_name not in locations:
                         locations.append(component_name)
@@ -357,7 +364,6 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                         self.ter_rules[component_name] = self.ter_rules.get(name, src_entry.rule.resolve(self))
                         self.components.append(name)
                         self.progression.add(loc_to_item.get(name, name))
-
         bad_locs = set()
         for loc in locations:
             if loc not in events:
