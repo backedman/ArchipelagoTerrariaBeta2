@@ -34,7 +34,7 @@ rule_flags = [
     "Quarter Fruit",
     "Depth",
     "Depth Achievement",
-    "LockedItem",
+    "Component",
 ]
 
 store_location_name = {
@@ -54,7 +54,7 @@ list_flags = {
     "Final Boss",
     "Health",
     "Quarter Fruit",
-    "LockedItem"
+    "Component"
 }
 
 tuple_list_flags = {
@@ -106,7 +106,7 @@ def invalid_flag(flags: List[str], options: TerrariaOptions):
                 valid_flag = options.fishing_achievements.value
             case "Depth" | "Depth Achievement":
                 valid_flag = options.randomize_depth.value
-            case "LockedItem":
+            case "Component":
                 valid_flag = True
         if not valid_flag:
             return True

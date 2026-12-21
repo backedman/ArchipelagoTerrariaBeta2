@@ -1,7 +1,7 @@
 // For the logic to account for all skips, these rules would need to be made much more comprehensive
 
 // Starting gear
-Copper Shortsword;                  LockedItem;
+Copper Shortsword;                  Component;
 Guide;                              Npc;
 
 // Immediately accessible
@@ -51,7 +51,7 @@ Feeling Petty;                      Achievement;                                
 Dog;                                Pet;                                        Zoologist;
 Painter;                            Npc;                                        @npc(8);
 A Rather Blustery Day;              Achievement | Time;
-Enchanted Sword;                    LockedItem;
+Enchanted Sword;                    Component;
 Pretty in Pink;                     Achievement | Rare;
 Marathon Medalist;                  Achievement | Grindy;
 Angler;                             Npc;
@@ -73,7 +73,7 @@ Mysterious Circuitry;               Calamity;
 Dubious Plating;                    Calamity;
 Charging Station;                   Calamity;
 Codebreaker Base;                   Calamity;
-Starfury;                           LockedItem;
+Starfury;                           Component;
 Celestial Magnet;
 Clumsy Slime;                       Pet;
 
@@ -122,7 +122,7 @@ There are Some Who Call Him...;     Achievement | Rare;                         
 Lava Charm;                         ;                                           Cavern;
 Demonite Ore;                       ;                                           Cavern | #Eye of Cthulhu | #Evil Boss;
 Demonite Bar;                       ;                                           Demonite Ore;
-Evil Sword;                         LockedItem;                                           Demonite Bar;
+Evil Sword;                         Component;                                           Demonite Bar;
 Coin of Deceit;                     Calamity;                                   Demonite Bar | (Shimmer & Ruin Medallion);
 
 // Underground Ice
@@ -148,7 +148,7 @@ Boomstick;                          ;                                           
 Stinger;                            ;                                           Underground;
 Jungle Spores;                      ;                                           Cavern;
 Vine;                               ;                                           Underground;
-Blade of Grass;                     LockedItem;                                           Stinger & Jungle Spores & Vine;
+Blade of Grass;                     Component;                                           Stinger & Jungle Spores & Vine;
 Nature's Gift;                      ;                                           Underground;
 Bezoar;                             ;                                           Underground;
 Summoning Potion;                   Minions(1) | Fishing;                       Underground;
@@ -239,7 +239,7 @@ Meteor Hamaxe;                      Hammer(60);                                 
 Hellforge;                          ;                                           Hell & @pickaxe(60);
 Hellstone;                          ;                                           (@fargo & Demolitionist & Plantera) | (Hell & (@pickaxe(65) | Wall of Flesh)) | (Shimmer & (Hellstone Bar | Infernal Suevite));
 Hellstone Bar;                      ;                                           Hellforge & Hellstone & Obsidian;
-Fiery Greatsword;                   LockedItem;                                 Hellstone Bar;
+Fiery Greatsword;                   Component;                                 Hellstone Bar;
 Molten Hamaxe;                      Hammer(70);                                 Hellstone Bar;
 Molten Pickaxe;                     Pickaxe(100);                               Hellstone Bar;
 Miner for Fire;                     Achievement;                                Molten Pickaxe;
@@ -268,7 +268,7 @@ Diving Gear;                        ;                                           
 // Queen Bee
 Where's My Honey?;                  Achievement;                                Undercavern;
 Queen Bee;                          Location | Item;                            ((@fargo & Mutant NPC & Queen Bee & Underground) | Undercavern) & @health(1);
-Bee Keeper;                         LockedItem;                                           #Queen Bee;
+Bee Keeper;                         Component;                                           #Queen Bee;
 Bee Wax;                            ;                                           #Queen Bee;
 Bee Armor;                          Armor Minions(2);                           Bee Wax;
 Not the Bees!;                      Achievement;                                #Queen Bee & Bee Armor;
@@ -304,7 +304,7 @@ Mechanic;                           Npc;                                        
 Wire;                               ;                                           Mechanic | (@calamity & (Shimmer & Electrician's Glove));
 Decryption Computer;                Calamity;                                   Mysterious Circuitry & Sunken Sea & Dubious Plating & Wire;
 Actuator;                           ;                                           Mechanic;
-Muramasa;                           LockedItem;                                           Dungeon & (@depth_unsafe(1) | Cavern);
+Muramasa;                           Component;                                           Dungeon & (@depth_unsafe(1) | Cavern);
 Cobalt Shield;                      ;                                           (Dungeon & (@depth_unsafe(1) | Cavern)) | (@calamity & Cobalt Bar);
 Obsidian Shield;                    ;                                           Tinkerer's Workshop & Cobalt Shield & Obsidian Skull;
 Elder Slime;                        Pet;                                        Skeletron & Dungeon;
@@ -320,7 +320,7 @@ Jelly-Charged Battery;              Calamity;                                   
 Static Refiner;                     Calamity;                                   Purified Gel & Solidifier;
 Gelpick;                            Calamity | Pickaxe(100);                    Solidifier & Purified Gel & Blighted Gel;
 Statigel Armor;                     Calamity | Armor Minions(1);                Solidifier & Purified Gel & Blighted Gel;
-Night's Edge;                       LockedItem;                                           Altar & Evil Sword & Muramasa & Blade of Grass & Fiery Greatsword & (~@calamity | Purified Gel);
+Night's Edge;                       Component;                                           Altar & Evil Sword & Muramasa & Blade of Grass & Fiery Greatsword & (~@calamity | Purified Gel);
 
 // Wall of Flesh
 Deviantt;                           Fargo | Location | Item | Goal;             ((Deviantt NPC & Deviantt) | (Altar & Blood Moon)) & @health(1);
@@ -464,11 +464,11 @@ Mecha Mayhem;                       Achievement | Not Getfixedboi;              
 Hallowed Ore;                       Calamity;                                   (@mech_boss(3) & @pickaxe(180) & Cavern) | (Shimmer & (Chlorophyte Ore | Hallowed Bar));
 Hallowed Bar;                       ;                                           ((#The Twins | #The Destroyer | #Skeletron Prime) & (~@calamity | @mech_boss(3))) | (@calamity & Hardmode Forge & Hallowed Ore) | (Shimmer & Light Disc);
 Hallowed Armor;                     Armor Minions(3);                           Hardmode Anvil & Hallowed Bar;
-Excalibur;                          LockedItem;                                 Hardmode Anvil & Hallowed Bar;
+Excalibur;                          Component;                                 Hardmode Anvil & Hallowed Bar;
 Pickaxe Axe;                        Pickaxe(200);                               Hardmode Anvil & Hallowed Bar & Soul of Fright & Soul of Might & Soul of Sight;
 Sanguine Tangerine;                 Calamity | Quarter Fruit;                   Hardmode Anvil & Life Fruit & Blood Orb & Soul of Fright & Soul of Might & Soul of Sight;
 Drax Attax;                         Achievement;                                Pickaxe Axe;
-True Night's Edge;                  LockedItem;                                           Hardmode Anvil & Night's Edge & Soul of Fright & Soul of Might & Soul of Sight;
+True Night's Edge;                  Component;                                           Hardmode Anvil & Night's Edge & Soul of Fright & Soul of Might & Soul of Sight;
 Avenger Emblem;                     ;                                           (Tinkerer's Workshop & Emblem & Soul of Might & Soul of Sight & Soul of Fright) | (Shimmer & ((@calamity & (Sand Shark Tooth Necklace | Sigil of Calamitas)) | (~@calamity & (Mechanical Glove | Celestial Emblem))));
 Mechanical Glove;                   ;                                           (Power Glove & Tinkerer's Workshop & Avenger Emblem) | (Shimmer & Fire Gauntlet);
 Celestial Emblem;                   ;                                           (Celestial Magnet & Tinkerer's Workshop & Avenger Emblem) | (Shimmer & Sigil of Calamitas);
@@ -477,7 +477,7 @@ Chlorophyte Ore;                    ;                                           
 Photosynthesis;                     Achievement;                                Chlorophyte Ore & @pickaxe(200);  // see Extra Shiny
 Chlorophyte Bar;                    ;                                           (Hardmode Forge & Chlorophyte Ore) | (Shimmer & (Spectre Bar | Shroomite Bar));
 Chlorophyte Armor;                  ;                                           Hardmode Anvil & Chlorophyte Bar;
-True Excalibur;                     LockedItem;                                 Hardmode Anvil & Excalibur & Chlorophyte Bar;
+True Excalibur;                     Component;                                 Hardmode Anvil & Excalibur & Chlorophyte Bar;
 Chlorophyte Pickaxe;                Pickaxe(200);                               Hardmode Anvil & Chlorophyte Bar;
 Chlorophyte Warhammer;              Hammer(90);                                 Hardmode Anvil & Chlorophyte Bar;
 
@@ -491,8 +491,8 @@ Ashes of Calamity;                  Calamity;                                   
 
 // Plantera
 The Axe;                            Hammer(100);                                #Plantera;
-Seedler;                            LockedItem;                                 #Plantera;
-Living Shard;                       LockedItem | Calamity;                                   #Plantera;
+Seedler;                            Component;                                 #Plantera;
+Living Shard;                       Component | Calamity;                                   #Plantera;
 Tiki Armor;                         Armor Minions(4);                           Witch Doctor & Wall of Flesh & Plantera;
 Hercules Beetle;                    ;                                           Witch Doctor & Wall of Flesh & Plantera;
 You and What Army?;                 Achievement;                                @minions(8);
@@ -532,7 +532,7 @@ Necromantic Scroll;                 Minions(1);                                 
 Papyrus Scarab;                     Minions(1);                                 (Tinkerer's Workshop & Hercules Beetle & Necromantic Scroll) | (@calamity & Statis' Blessing);
 Statis' Blessing;                   Calamity;                                   (Hardmode Anvil & Papyrus Scarab & Pygmy Necklace & Emblem & Holy Water & Essence of Sunlight) | Statis' Curse;
 Pumpking;                           Location | Item;                            ((@fargo & Abominationn NPC & Pumpking) | Pumpkin Moon) & @health(3);
-The Horseman's Blade;               LockedItem;                                           #Pumpking;
+The Horseman's Blade;               Component;                                           #Pumpking;
 Baleful Harvest;                    Achievement;                                Pumpkin Moon;
 
 // Frost Moon
@@ -553,8 +553,8 @@ Lihzahrd Temple;                    ;                                           
 Lihzahrd Furniture;                 ;                                           Lihzahrd Temple;
 Bohldohr;                           Calamity;                                   Lihzahrd Temple;
 Solar Eclipse;                      ;                                           ((@fargo & ((Witch Doctor & Golem) | (Abominationn NPC & @mech_boss(1)))) | (Wall of Flesh & (Lihzahrd Temple | (@time & @mech_boss(1))))) & @health(2);
-Broken Hero Sword;                  LockedItem;                                           Solar Eclipse & Plantera & (@mech_boss(3) | @fargo);
-Terra Blade;                        LockedItem;                                   Hardmode Anvil & True Night's Edge & True Excalibur & Broken Hero Sword & (~@calamity | Living Shard);
+Broken Hero Sword;                  Component;                                           Solar Eclipse & Plantera & (@mech_boss(3) | @fargo);
+Terra Blade;                        Component;                                   Hardmode Anvil & True Night's Edge & True Excalibur & Broken Hero Sword & (~@calamity | Living Shard);
 Sword of the Hero;                  Achievement | Crafting;                     Terra Blade;
 Neptune's Shell;                    ;                                           Solar Eclipse;
 Kill the Sun;                       Achievement;                                Solar Eclipse;
@@ -598,7 +598,7 @@ Betsy;                              Fargo | Location | Item;                    
 // Martian Madness
 Martian Madness;                    Location | Item;                            ((@fargo & Abominationn NPC) | (Wall of Flesh | (@calamity & Cyborg))) & Golem & @health(4);
 Laser Drill;                        Pickaxe(220);                               #Martian Madness;
-Influx Waver;                       LockedItem;                                 #Martian Madness;
+Influx Waver;                       Component;                                 #Martian Madness;
 
 // The Plaguebringer Goliath
 Plague Cell Canister;               Calamity;                                   Golem | (Shimmer & Alchemical Flask) | (@getfixedboi & #Queen Bee);
@@ -656,8 +656,8 @@ Stardust Armor;                     Armor Minions(5);                           
 Moonstone Crown;                    Calamity;                                   (Ancient Manipulator & Feather Crown & Luminite Bar & Fragment & Core of Calamity) | (Shimmer & Nanotech);
 Terrarian;                          ;                                           #Moon Lord;
 Sick Throw;                         Achievement | Rare;                         Terrarian;
-Meowmere;                           LockedItem;                                 #Moon Lord;
-Star Wrath;                         LockedItem;                                 #Moon Lord;
+Meowmere;                           Component;                                 #Moon Lord;
+Star Wrath;                         Component;                                 #Moon Lord;
 Exodium Cluster;                    Calamity;                                   (Moon Lord & (Wall of Flesh | @pickaxe(225))) | (Shimmer & Uelibloom Ore);
 Normality Relocator;                Calamity;                                   Hardmode Anvil & Rod of Discord & Exodium Cluster & Fragment;
 Unholy Essence;                     Calamity;                                   (Moon Lord & (Hell | Hallow)) | #Providence, the Profaned Goddess | (@getfixedboi & Plantera);

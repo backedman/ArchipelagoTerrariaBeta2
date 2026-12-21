@@ -177,7 +177,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
             "crafting_achievements": slot_data["crafting_achievements"],
             "grindy_achievements": slot_data["grindy_achievements"],
             "fishing_achievements": slot_data["fishing_achievements"],
-            "zenith_components": slot_data["zenith_components"],
+            "components": slot_data["components"],
             "fill_extra_checks_with": slot_data["fill_extra_checks_with"],
             "fishing_skips": slot_data["fishing_skips"],
             "shimmer_skips": slot_data["shimmer_skips"],
@@ -320,10 +320,17 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                 break
             self.bad_events.update(new_baddies)
 
-        if self.options.zenith_components and "Zenith" in entry_indices:
+        
+        # Process components as checks (all dependencies of listed parent)
+        if self.options.components:
             forced_locations: Set[str] = set()
-            pending = list(entries[entry_indices["Zenith"]].rule.resolve(self).item_dependencies().keys())
             visited: Set[str] = set()
+            pending: List[str] = []
+
+            for component in self.options.components:
+                if component not in entry_indices:
+                    continue
+                pending.extend(entries[entry_indices[component]].rule.resolve(self).item_dependencies().keys())
 
             while pending:
                 dep = pending.pop(0)
@@ -341,8 +348,9 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                 if idx is None or (goal != 0 and idx > goal):
                     continue
                 src_entry = entries[idx]
-                if "LockedItem" in src_entry.flags and name not in self.bad_events:
-                    component_name = f"{name} Component"
+                # only add locations that are explicitly defined as allowed via the Component flag.
+                if "Component" in src_entry.flags and name not in self.bad_events: 
+                    component_name = f"{name} [Component]"
                     if component_name in location_name_to_id and component_name not in locations:
                         locations.append(component_name)
                         location_count += 1
@@ -436,7 +444,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         menu = Region("Menu", self.player, self.multiworld)
 
         for location in self.ter_locations:
-            if location.endswith(" Component"):
+            if location.endswith(" [Component]"):
                 location_id = location_name_to_id.get(location)
             else:
                 entry = entries[entry_indices[location]]
@@ -481,7 +489,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
         locked_items = {}
 
         for location in self.ter_locations:
-            if location.endswith(" Component"):
+            if location.endswith(" [Component]"):
                 continue
 
             entry = entries[entry_indices[location]]
@@ -504,7 +512,7 @@ class TerrariaWorld(CachedRuleBuilderWorld):
     def set_rules(self) -> None:
         for location_name in self.ter_locations:
             location = self.multiworld.get_location(location_name, self.player)
-            if location_name.endswith(" Component") and location_name in self.ter_rules:
+            if location_name.endswith(" [Component]") and location_name in self.ter_rules:
                 self.set_rule(location, self.ter_rules[location_name])
             else:
                 self.set_rule(location, entries[entry_indices[location_name]].rule)
