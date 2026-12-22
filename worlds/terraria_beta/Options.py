@@ -171,7 +171,8 @@ class Components(OptionSet):
     display_name = "Crafting Components"
     valid_keys = {
         "Zenith",
-        #"Cellphone",
+        "Cell Phone",
+        "Ankh Shield"
     }
     
 

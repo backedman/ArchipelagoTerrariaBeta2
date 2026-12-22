@@ -303,6 +303,34 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                 events.append(entry.name)
                 items.append(entry.name)
 
+        if self.options.components:
+            component_children: Set[str] = set()
+            visited: Set[str] = set()
+            pending: List[str] = []
+
+            for component in self.options.components:
+                if component not in entry_indices: #ignore 
+                    continue
+                entry = entries[entry_indices[component]]
+                resolved = entry.rule.resolve(self)
+                for dep in resolved.item_dependencies().keys():
+                    if dep not in visited and "Npc" not in entries[entry_indices[dep]].flags: # don't dig through NPC chains for component requirements
+                        pending.append(dep)
+
+            while pending:
+                dep = pending.pop(0)
+                if dep in visited:
+                    continue
+                visited.add(dep)
+
+                component_children.add(dep)
+                if dep in entry_indices:
+                    entry = entries[entry_indices[dep]]
+                    resolved = entry.rule.resolve(self)
+                    for sub_dep in resolved.item_dependencies().keys():
+                        if sub_dep not in visited and "Npc" not in entries[entry_indices[dep]].flags: # don't dig through NPC chains for component requirements
+                            pending.append(sub_dep)
+                    
         # This block evaluates for bad events, or events that will always be false
         # given the current option configuration.
         # See also: The custom HasValid rule
@@ -320,50 +348,30 @@ class TerrariaWorld(CachedRuleBuilderWorld):
                 break
             self.bad_events.update(new_baddies)
 
-        
-        # Process components as locations
-        if self.options.components:
-            forced_locations: Set[str] = set()
-            visited: Set[str] = set()
-            pending: List[str] = []
 
-            for component in self.options.components:
-                if component not in entry_indices:
-                    continue
-                pending.extend(entries[entry_indices[component]].rule.resolve(self).item_dependencies().keys())
+        # clear out all unreachable and non component items from the final component locations
+        for name in component_children:
+            if name in goal_locations:
+                continue
 
-            while pending:
-                dep = pending.pop(0)
-                if dep in visited:
-                    continue
-                visited.add(dep)
-                forced_locations.add(dep)
-                if dep in entry_indices:
-                    for sub_dep in entries[entry_indices[dep]].rule.resolve(self).item_dependencies().keys():
-                        if sub_dep not in visited:
-                            pending.append(sub_dep)
+            idx = entry_indices.get(name)
+            if idx is None or (goal != 0 and idx >= goal):
+                continue
 
-            for name in forced_locations:
-                if name in goal_locations:
-                    continue
+            src_entry = entries[idx]
+            if invalid_flag(src_entry.flags, self.options): # if a disallowed flag exists, skip
+                continue
 
-                idx = entry_indices.get(name)
-                if idx is None or (goal != 0 and idx >= goal):
-                    continue
-
-                src_entry = entries[idx]
-                if invalid_flag(src_entry.flags, self.options): # if a disallowed flag exists, skip
-                    continue
-
-                # Only add locations that are explicitly defined as allowed via the Component flag.
-                if "Component" in src_entry.flags and name not in self.bad_events:
-                    component_name = f"{name} [Component]"
-                    if component_name in location_name_to_id and component_name not in locations:
-                        locations.append(component_name)
-                        location_count += 1
-                        self.ter_rules[component_name] = self.ter_rules.get(name, src_entry.rule.resolve(self))
-                        self.components.append(name)
-                        self.progression.add(loc_to_item.get(name, name))
+            # Only add locations that are explicitly defined as allowed via the Component flag.
+            if "Component" in src_entry.flags and name not in self.bad_events:
+                component_name = f"{name} [Component]"
+                if component_name in location_name_to_id and component_name not in locations:
+                    print(component_name)
+                    locations.append(component_name)
+                    location_count += 1
+                    self.ter_rules[component_name] = self.ter_rules.get(name, src_entry.rule.resolve(self))
+                    self.components.append(name)
+                    self.progression.add(loc_to_item.get(name, name))
         bad_locs = set()
         for loc in locations:
             if loc not in events:
